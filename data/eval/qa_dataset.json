@@ -1,0 +1,110 @@
+[
+  {
+    "id": "Q01",
+    "category": "in_scope_city_event",
+    "city": "Tours",
+    "department": "Indre-et-Loire",
+    "question": "Quelles informations as-tu sur l'événement « Contes frisquets » à Tours ?",
+    "ground_truth": "L'événement « Contes frisquets » se déroule à Tours (Indre-et-Loire, Centre-Val de Loire), au lieu suivant : PLLL, du 2027-02-03 au 2027-02-03. Présentation : On raconte que sur terre, il y a très longtemps vivaient quatre frères, printemps, été, automne et hiver. Quand l’hiver arrivait avec son manteau de brume et son souffle glacé, tout le monde se taisait. Sauf un petit oiseau, qui chantait toujours... Des histoires joyeuses et têtu...",
+    "expected_uid": "14031875"
+  },
+  {
+    "id": "Q02",
+    "category": "in_scope_city_event",
+    "city": "Orléans",
+    "department": "Loiret",
+    "question": "Où et quand se déroule « Conférence : le service patrimoine et inventaire de la région Centre-Val de Loire » en Loiret (Orléans) ?",
+    "ground_truth": "L'événement « Conférence : le service patrimoine et inventaire de la région Centre-Val de Loire » se déroule à Orléans (Loiret, Centre-Val de Loire), au lieu suivant : Archives départementales du Loiret, du 2027-11-18 au 2027-11-18. Présentation : Cette conférence propose de découvrir le travail du Service patrimoine et Inventaire de la région Centre-Val de Loire en matière de photographie. Gratuit, sans réservation. Date à confirmer, intervenant à préciser...",
+    "expected_uid": "96220817"
+  },
+  {
+    "id": "Q03",
+    "category": "in_scope_city_event",
+    "city": "Bourges",
+    "department": "Cher",
+    "question": "Peux-tu me présenter une sortie culturelle prévue à Bourges, notamment autour de « Faites l’apéro pas la guerre » ?",
+    "ground_truth": "L'événement « Faites l’apéro pas la guerre » se déroule à Bourges (Cher, Centre-Val de Loire), au lieu suivant : Palais d'Auron, du 2027-02-20 au 2027-02-20. Présentation : Matthieu Jolibert a pris une grande résolution. Cette année il va se calmer sur l'apéro car en voyant le nombre de bouteilles vides dans son bac à verre il se rend compte qu'il se laisse un peu trop aller... Alors en ce début d'année, Matthieu décide de faire le Dry January. Un m...",
+    "expected_uid": "75096930"
+  },
+  {
+    "id": "Q04",
+    "category": "in_scope_city_event",
+    "city": "Blois",
+    "department": "Loir-et-Cher",
+    "question": "Quelles informations as-tu sur l'événement « Poste Restante » à Blois ?",
+    "ground_truth": "L'événement « Poste Restante » se déroule à Blois (Loir-et-Cher, Centre-Val de Loire), au lieu suivant : La Halle aux Grains, du 2027-02-05 au 2027-02-20. Présentation : Avec « Poste Restante », sa 10e création, Cécile Léna propose de nouvelles scénographies immersives avec pour fil rouge l’Aéropostale : la première ligne aérienne transatlantique consacrée au service postal. Un itinéraire long de 12 000 kilomètres, reliant Toulouse à Santiago du...",
+    "expected_uid": "43233822"
+  },
+  {
+    "id": "Q05",
+    "category": "in_scope_city_event",
+    "city": "Montargis",
+    "department": "Loiret",
+    "question": "Où et quand se déroule « Concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !) » en Loiret (Montargis) ?",
+    "ground_truth": "L'événement « Concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !) » se déroule à Montargis (Loiret, Centre-Val de Loire), au lieu suivant : 2 Rue Franklin Roosevelt, du 2027-05-02 au 2027-05-02. Présentation : Nous avons le plaisir de revenir à Montargis, le 2 mai 2027 au Tivoli pour un concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !)...",
+    "expected_uid": "26776102"
+  },
+  {
+    "id": "Q06",
+    "category": "in_scope_city_event",
+    "city": "Vendôme",
+    "department": "Loir-et-Cher",
+    "question": "Peux-tu me présenter une sortie culturelle prévue à Vendôme, notamment autour de « Les vieilles canailles à Vendôme » ?",
+    "ground_truth": "L'événement « Les vieilles canailles à Vendôme » se déroule à Vendôme (Loir-et-Cher, Centre-Val de Loire), au lieu suivant : Minotaure, du 2027-04-28 au 2027-04-29. Présentation : L’association Loir Événements propose des spectacles variés – humour, théâtre, chanson – accessibles à tous les publics. Ces représentations, principalement organisées au Minotaure de Vendôme, viennent enrichir la programmation culturelle. Les vieilles canailles à Vendôme. Loir É...",
+    "expected_uid": "62061900"
+  },
+  {
+    "id": "Q07",
+    "category": "in_scope_city_event",
+    "city": "Chartres",
+    "department": "Eure-et-Loir",
+    "question": "Quelles informations as-tu sur l'événement « Participez aux rencontres de la création d'entreprise avec la BGE » à Chartres ?",
+    "ground_truth": "L'événement « Participez aux rencontres de la création d'entreprise avec la BGE » se déroule à Chartres (Eure-et-Loir, Centre-Val de Loire), au lieu suivant : Agence CHARTRES GARE, du 2026-12-21 au 2026-12-21. Présentation : Venez vous informer sur les étapes nécessaire afin de développer votre entreprise ou êtes porteur de projet? Venez rencontrer des spécialistes. Présentation 45 à 60 minutes puis questions réponses, durée maxi 1h30...",
+    "expected_uid": "92137480"
+  },
+  {
+    "id": "Q08",
+    "category": "in_scope_city_event",
+    "city": "Châteauroux",
+    "department": "Indre",
+    "question": "Où et quand se déroule « De l'idée à la réussite : accompagnement création d'entreprise par la BGE\" » en Indre (Châteauroux) ?",
+    "ground_truth": "L'événement « De l'idée à la réussite : accompagnement création d'entreprise par la BGE\" » se déroule à Châteauroux (Indre, Centre-Val de Loire), au lieu suivant : Châteauroux - Agence CHATEAUROUX BALSAN, du 2026-12-18 au 2026-12-18. Présentation : Permanence de Karim Touaj, chargé de mission citeslab/BGE entre 9h40 et 12H à l'accueil de France Travail Échanges sur votre projet de création d'entreprise : l'accompagnement à mobiliser, les dispositifs...",
+    "expected_uid": "24848300"
+  },
+  {
+    "id": "Q09",
+    "category": "in_scope_city_event",
+    "city": "Pithiviers",
+    "department": "Loiret",
+    "question": "Peux-tu me présenter une sortie culturelle prévue à Pithiviers, notamment autour de « PFSC - Le dictacteur » ?",
+    "ground_truth": "L'événement « PFSC - Le dictacteur » se déroule à Pithiviers (Loiret, Centre-Val de Loire), au lieu suivant : 26 Mail Ouest, du 2027-06-10 au 2027-06-10. Présentation : Plongez dans l'un des plus grands chefs-d'œuvre de l'histoire du cinéma au Cinéma Le Mail dans le Grand Pithiverais ! Avec \"Le Dictateur\", Charlie Chaplin livre une satire politique géniale, visionnaire et intemporelle. Entouré de la pétillante Paulette Goddard et d'un Jack Oakie...",
+    "expected_uid": "38969119"
+  },
+  {
+    "id": "Q10",
+    "category": "in_scope_city_event",
+    "city": "Beaugency",
+    "department": "Loiret",
+    "question": "Quelles informations as-tu sur l'événement « Théâtre « Petit Tom » » à Beaugency ?",
+    "ground_truth": "L'événement « Théâtre « Petit Tom » » se déroule à Beaugency (Loiret, Centre-Val de Loire), au lieu suivant : Théâtre Le Puits-Manu, du 2027-05-21 au 2027-05-21. Présentation : À mi-chemin entre témoignage, récit initiatique et fantaisie, Petit Tom suit les pas d’un jeune garçon passionné de chevalerie. Porté par un conteur aussi décalé qu’électrique, ce spectacle de « faux-conteur », plein d’inventions vraies et de vérités troubles, interroge avec humo...",
+    "expected_uid": "58101404"
+  },
+  {
+    "id": "Q11",
+    "category": "out_of_scope_city",
+    "city": "Marseille",
+    "department": "Bouches-du-Rhône",
+    "question": "Peux-tu me recommander un festival ou un concert à Marseille ce mois-ci ?",
+    "ground_truth": "Je ne dispose pas d'événement à Marseille dans la base actuelle de Puls-Events, qui couvre uniquement la région Centre-Val de Loire.",
+    "expected_uid": null
+  },
+  {
+    "id": "Q12",
+    "category": "out_of_scope_city",
+    "city": "Lyon",
+    "department": "Rhône",
+    "question": "Quelles expositions sont organisées à Lyon cette semaine ?",
+    "ground_truth": "Aucun événement à Lyon n'est référencé dans la base actuelle de Puls-Events, spécialisée sur les événements de la région Centre-Val de Loire.",
+    "expected_uid": null
+  }
+]

@@ -1,0 +1,182 @@
+﻿id,category,city,latency_seconds,user_input,response,reference,faithfulness,answer_relevancy,context_recall,answer_similarity
+Q01,in_scope_city_event,Tours,1.62,Quelles informations as-tu sur l'événement « Contes frisquets » à Tours ?,"Voici les informations disponibles pour l'événement **« Contes frisquets »** à Tours :
+
+- **Titre** : Contes frisquets
+- **Ville** : Tours (Indre-et-Loire, Centre-Val de Loire)
+- **Lieu** : PLLL
+- **Date** : Mercredi 3 février 2027, à 10h30
+- **Tarif** : Entrée libre
+- **Description** : Spectacle de conte pour le jeune public. L'histoire raconte quatre frères (printemps, été, automne et hiver) et un petit oiseau qui chante même en hiver. Conteuse : Louise Toyer.
+
+*Source : [OpenAgenda](https://openagenda.com/rncap/events/contes-frisquets-3792686)*","L'événement « Contes frisquets » se déroule à Tours (Indre-et-Loire, Centre-Val de Loire), au lieu suivant : PLLL, du 2027-02-03 au 2027-02-03. Présentation : On raconte que sur terre, il y a très longtemps vivaient quatre frères, printemps, été, automne et hiver. Quand l’hiver arrivait avec son manteau de brume et son souffle glacé, tout le monde se taisait. Sauf un petit oiseau, qui chantait toujours... Des histoires joyeuses et têtu...",0.8888888888888888,0.7348,1.0,0.9260299333043396
+Q02,in_scope_city_event,Orléans,1.25,Où et quand se déroule « Conférence : le service patrimoine et inventaire de la région Centre-Val de Loire » en Loiret (Orléans) ?,"D'après le contexte fourni, voici les informations concernant l'événement demandé :
+
+**Titre** : Conférence : le service patrimoine et inventaire de la région Centre-Val de Loire
+**Ville** : Orléans (Loiret)
+**Lieu** : Archives départementales du Loiret
+**Date** : Jeudi 18 novembre 2027 (à confirmer)
+**Résumé** : Cette conférence propose de découvrir le travail du Service patrimoine et Inventaire de la région Centre-Val de Loire en matière de photographie. Gratuit, sans réservation.","L'événement « Conférence : le service patrimoine et inventaire de la région Centre-Val de Loire » se déroule à Orléans (Loiret, Centre-Val de Loire), au lieu suivant : Archives départementales du Loiret, du 2027-11-18 au 2027-11-18. Présentation : Cette conférence propose de découvrir le travail du Service patrimoine et Inventaire de la région Centre-Val de Loire en matière de photographie. Gratuit, sans réservation. Date à confirmer, intervenant à préciser...",1.0,0.7129,1.0,0.9597519566715578
+Q03,in_scope_city_event,Bourges,2.73,"Peux-tu me présenter une sortie culturelle prévue à Bourges, notamment autour de « Faites l’apéro pas la guerre » ?","Voici une sortie culturelle à Bourges (Cher) correspondant à votre demande autour de l'événement **« Faites l’apéro pas la guerre »** :
+
+---
+
+### **Événement : Faites l’apéro pas la guerre**
+- **Ville** : Bourges (Cher, Centre-Val de Loire)
+- **Lieu** : Palais d'Auron
+- **Date** : **Samedi 20 février 2027 à 20h30**
+- **Résumé** :
+  Une comédie humoristique où Matthieu Jolibert, décidé à faire un *Dry January* (un mois sans alcool), se retrouve malgré lui dans une soirée arrosée chez son meilleur ami Francky. Entre résolutions et tentations, l’ambiance promet d’être festive et mouvementée, avec des vérités qui pourraient bien éclater sous l’effet de l’alcool. Un spectacle tout public mêlant humour et satire sociale.
+
+---
+*Pour plus d’informations, consultez le lien suivant : [Faites l’apéro pas la guerre](https://openagenda.com/clb-production/events/faites-lapero-pas-la-guerre-5055553)*
+
+---
+**Note** : Cet événement est le seul lié à la thématique « apéro » ou « comédie » à Bourges dans le contexte fourni. Aucun autre événement culturel similaire n’est disponible pour la période actuelle (28/11/2026). Si vous souhaitez des alternatives dans la région Centre-Val de Loire, je peux vous proposer d’autres sorties (randonnées, apéros entre randonneurs, etc.). Dites-le-moi !","L'événement « Faites l’apéro pas la guerre » se déroule à Bourges (Cher, Centre-Val de Loire), au lieu suivant : Palais d'Auron, du 2027-02-20 au 2027-02-20. Présentation : Matthieu Jolibert a pris une grande résolution. Cette année il va se calmer sur l'apéro car en voyant le nombre de bouteilles vides dans son bac à verre il se rend compte qu'il se laisse un peu trop aller... Alors en ce début d'année, Matthieu décide de faire le Dry January. Un m...",0.4375,0.849,1.0,0.922020983594206
+Q04,in_scope_city_event,Blois,2.74,Quelles informations as-tu sur l'événement « Poste Restante » à Blois ?,"Voici les informations disponibles sur l'événement **« Poste Restante »** à Blois (Loir-et-Cher) :
+
+---
+
+**Titre** : Poste Restante
+**Ville** : Blois (Loir-et-Cher, Centre-Val de Loire)
+**Lieu** : La Halle aux Grains
+**Dates** : Du **5 au 20 février 2027** (inclus)
+**Résumé** :
+Création immersive de Cécile Léna pour sa 10ᵉ pièce, **« Poste Restante »** explore l’épopée de l’Aéropostale, la première ligne aérienne transatlantique dédiée au transport postal (Toulouse → Santiago du Chili, 12 000 km). Le spectacle se compose de **8 espaces scéniques miniatures** animés (son, lumière, voix), chacun racontant une histoire liée aux pionniers de l’aviation comme Saint-Exupéry, Kessel ou Mermoz. Le public traverse ces ""Escales de la Ligne"" avant de terminer dans un **cockpit d’avion**, pour une immersion totale dans cette aventure humaine et historique. Durée : **50 minutes**.
+
+**Lien utile** : [Site de Cécile Léna](https://www.lenadazy.fr) (mentionné dans la source).
+
+---
+*Note* : Cet événement est programmé **dans les 3 prochains mois** par rapport à la date de référence (28/11/2026), mais il n’est pas encore en cours.","L'événement « Poste Restante » se déroule à Blois (Loir-et-Cher, Centre-Val de Loire), au lieu suivant : La Halle aux Grains, du 2027-02-05 au 2027-02-20. Présentation : Avec « Poste Restante », sa 10e création, Cécile Léna propose de nouvelles scénographies immersives avec pour fil rouge l’Aéropostale : la première ligne aérienne transatlantique consacrée au service postal. Un itinéraire long de 12 000 kilomètres, reliant Toulouse à Santiago du...",1.0,0.8604,1.0,0.9426676046659878
+Q05,in_scope_city_event,Montargis,0.91,Où et quand se déroule « Concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !) » en Loiret (Montargis) ?,"Voici les informations précises pour l'événement demandé :
+
+**Titre** : Concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !)
+**Ville** : Montargis (Loiret, Centre-Val de Loire)
+**Lieu** : 2 Rue Franklin Roosevelt
+**Date** : Dimanche 2 mai 2027 à 15h00
+**Résumé** : Concert hommage à Michel Berger et France Gall, organisé au Tivoli à Montargis.","L'événement « Concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !) » se déroule à Montargis (Loiret, Centre-Val de Loire), au lieu suivant : 2 Rue Franklin Roosevelt, du 2027-05-02 au 2027-05-02. Présentation : Nous avons le plaisir de revenir à Montargis, le 2 mai 2027 au Tivoli pour un concert hommage à Michel Berger et France Gall (RE-BRANCHE TOI !)...",1.0,0.7926,1.0,0.9636858157589983
+Q06,in_scope_city_event,Vendôme,2.21,"Peux-tu me présenter une sortie culturelle prévue à Vendôme, notamment autour de « Les vieilles canailles à Vendôme » ?","Voici une sortie culturelle prévue à Vendôme autour du thème des légendes de la chanson française :
+
+**Titre** : *Les vieilles canailles à Vendôme*
+**Ville** : Vendôme (Loir-et-Cher)
+**Lieu** : Minotaure
+**Dates** : Du **vendredi 28 avril 2027** au **samedi 29 avril 2027**
+**Tarif** : 37,00 €
+**Résumé** :
+L’association *Loir Événements* propose un spectacle hommage aux légendes de la chanson française avec *Les vieilles canailles à Vendôme*. Eddy, Johnny et Jacques sont revisités par des artistes comme Johnny Vegas, Eddy Deville et Gabriel Mailly. Ce concert mêle humour, énergie et grands tubes (*Les Champs-Élysées*, *L’été indien*, etc.), pour une illusion parfaite sur scène. Un live unique à ne pas manquer pour les fans de ces icônes !
+
+---
+*Pour plus d’informations* : [Lien vers l’événement](https://openagenda.com/territoires-vendomois/events/les-vieilles-canailles-a-vendome)","L'événement « Les vieilles canailles à Vendôme » se déroule à Vendôme (Loir-et-Cher, Centre-Val de Loire), au lieu suivant : Minotaure, du 2027-04-28 au 2027-04-29. Présentation : L’association Loir Événements propose des spectacles variés – humour, théâtre, chanson – accessibles à tous les publics. Ces représentations, principalement organisées au Minotaure de Vendôme, viennent enrichir la programmation culturelle. Les vieilles canailles à Vendôme. Loir É...",0.75,0.8252,0.3333333333333333,0.9160908435292678
+Q07,in_scope_city_event,Chartres,2.68,Quelles informations as-tu sur l'événement « Participez aux rencontres de la création d'entreprise avec la BGE » à Chartres ?,"Voici les informations disponibles pour l'événement **« Participez aux rencontres de la création d'entreprise avec la BGE »** à Chartres (Eure-et-Loir) :
+
+### **Événement #1**
+- **Titre** : Participez aux rencontres de la création d'entreprise avec la BGE
+- **Ville** : Chartres (Eure-et-Loir, Centre-Val de Loire)
+- **Lieu** : Agence CHARTRES GARE
+- **Date** : **Lundi 21 décembre 2026**, de **14h00 à 15h30** (durée maxi 1h30)
+- **Résumé** :
+  Rencontre d'information sur les étapes nécessaires pour développer une entreprise ou concrétiser un projet entrepreneurial. Présentation de 45 à 60 minutes suivie d'un temps d'échange (questions/réponses). Animé par des spécialistes de la BGE.
+
+---
+
+### **Événement #2** *(autre date pour le même type d'événement)*
+- **Titre** : Participez aux rencontres de la création d'entreprise avec la BGE
+- **Ville** : Chartres (Eure-et-Loir, Centre-Val de Loire)
+- **Lieu** : Agence CHARTRES GARE
+- **Date** : **Mercredi 16 décembre 2026**, de **14h00 à 15h30** (durée maxi 1h30)
+- **Résumé** :
+  Même format que l'événement ci-dessus, avec des spécialistes pour répondre aux questions des porteurs de projet.
+
+---
+**Lien utile** :
+- [Événement du 21/12/2026](https://openagenda.com/francetravail/events/participez-aux-rencontres-de-la-creation-dentreprise-avec-la-bge-1555458)
+- [Événement du 16/12/2026](https://openagenda.com/francetravail/events/participez-aux-rencontres-de-la-creation-dentreprise-avec-la-bge-6241944)","L'événement « Participez aux rencontres de la création d'entreprise avec la BGE » se déroule à Chartres (Eure-et-Loir, Centre-Val de Loire), au lieu suivant : Agence CHARTRES GARE, du 2026-12-21 au 2026-12-21. Présentation : Venez vous informer sur les étapes nécessaire afin de développer votre entreprise ou êtes porteur de projet? Venez rencontrer des spécialistes. Présentation 45 à 60 minutes puis questions réponses, durée maxi 1h30...",0.6363636363636364,0.8909,0.5,0.943452153910948
+Q08,in_scope_city_event,Châteauroux,2.05,"Où et quand se déroule « De l'idée à la réussite : accompagnement création d'entreprise par la BGE"" » en Indre (Châteauroux) ?","Voici les informations pour l'événement **« De l'idée à la réussite : accompagnement création d'entreprise par la BGE »** en Indre (Châteauroux) :
+
+1. **Vendredi 4 décembre 2026**
+   - **Lieu** : Châteauroux - Agence CHATEAUROUX BALSAN
+   - **Horaires** : 08h40 (accueil) / 09h40-12h00 (permanence)
+   - **Résumé** : Permanence de Karim Touaj (chargé de mission Citéslab/BGE) pour échanger sur votre projet de création d'entreprise, les dispositifs d'accompagnement et les dispositifs mobilisables.
+
+2. **Vendredi 18 décembre 2026**
+   - **Lieu** : Châteauroux - Agence CHATEAUROUX BALSAN
+   - **Horaires** : 08h40 (accueil) / 09h40-12h00 (permanence)
+   - **Résumé** : Même format que le 4 décembre, avec des échanges individuels sur la sécurisation de votre projet entrepreneurial.
+
+*Ces deux dates sont les seules proposées pour cet événement à Châteauroux (Indre) dans le contexte disponible.*","L'événement « De l'idée à la réussite : accompagnement création d'entreprise par la BGE"" » se déroule à Châteauroux (Indre, Centre-Val de Loire), au lieu suivant : Châteauroux - Agence CHATEAUROUX BALSAN, du 2026-12-18 au 2026-12-18. Présentation : Permanence de Karim Touaj, chargé de mission citeslab/BGE entre 9h40 et 12H à l'accueil de France Travail Échanges sur votre projet de création d'entreprise : l'accompagnement à mobiliser, les dispositifs...",0.7142857142857143,0.9048,0.6666666666666666,0.9570488012352745
+Q09,in_scope_city_event,Pithiviers,3.05,"Peux-tu me présenter une sortie culturelle prévue à Pithiviers, notamment autour de « PFSC - Le dictacteur » ?","Voici une sortie culturelle prévue à **Pithiviers (Loiret)** autour de l'événement **« PFSC - Le dictacteur »** :
+
+---
+
+### **Titre** : PFSC - Le dictacteur
+**Ville** : Pithiviers (Loiret, Centre-Val de Loire)
+**Lieu** : Cinéma Le Mail, 26 Mail Ouest
+**Date** : **Jeudi 10 juin 2027 à 20h30**
+**Tarifs** :
+- Adulte plein tarif : **7,80 €**
+- Tarif réduit (adhérent) : **5,00 €**
+- Adhésion : **15,00 €**
+
+---
+
+### **Résumé** :
+Plongez dans l'un des plus grands chefs-d'œuvre de l'histoire du cinéma avec **""Le Dictateur""** de Charlie Chaplin, projeté exceptionnellement au **Cinéma Le Mail** dans le Grand Pithiverais.
+Ce film culte, à la fois satire politique visionnaire et comédie burlesque, met en scène Chaplin dans un double rôle : celui d'un barbier juif persécuté par le régime nazi et celui d'Hynkel, un dictateur inspiré d'Hitler. Autour de lui, Paulette Goddard incarne une jeune femme courageuse, tandis que Jack Oakie campe un Benito Mussolini hilarant.
+Au-delà de ses scènes comiques mythiques, le film culmine avec un **discours final poignant** en faveur de la liberté, de la paix et de la fraternité, toujours aussi percutant aujourd'hui.
+Un **rendez-vous cinématographique engagé**, universel et profondément émouvant, à ne pas manquer !
+
+---
+*Pour réserver vos places, consultez le lien suivant : [PFSC - Le dictacteur](https://openagenda.com/test-loiret-tourinsoft/events/pfsc-le-dictacteur-4227748).*","L'événement « PFSC - Le dictacteur » se déroule à Pithiviers (Loiret, Centre-Val de Loire), au lieu suivant : 26 Mail Ouest, du 2027-06-10 au 2027-06-10. Présentation : Plongez dans l'un des plus grands chefs-d'œuvre de l'histoire du cinéma au Cinéma Le Mail dans le Grand Pithiverais ! Avec ""Le Dictateur"", Charlie Chaplin livre une satire politique géniale, visionnaire et intemporelle. Entouré de la pétillante Paulette Goddard et d'un Jack Oakie...",0.9565217391304348,0.7752,1.0,0.932909877285073
+Q10,in_scope_city_event,Beaugency,1.92,Quelles informations as-tu sur l'événement « Théâtre « Petit Tom » » à Beaugency ?,"Voici les informations disponibles pour l'événement **« Théâtre « Petit Tom » »** à Beaugency (Loiret) :
+
+**Titre** : Théâtre « Petit Tom »
+**Ville** : Beaugency (Loiret, Centre-Val de Loire)
+**Lieu** : Théâtre Le Puits-Manu
+**Dates** : Vendredi 21 mai 2027 à 20h30
+**Tarifs** :
+- Adulte plein tarif : 12,50 €
+- Tarif réduit : 8,50 €
+**Public** : À partir de 6 ans
+**Description** :
+À mi-chemin entre témoignage, récit initiatique et fantaisie, *Petit Tom* suit les pas d’un jeune garçon passionné de chevalerie. Porté par un conteur décalé et électrique, ce spectacle de « faux-conteur » interroge avec humour, poésie et énergie la construction des modèles masculins et les chemins menant (ou non) à la violence.
+**Création** : Hic Sunt Leones (Centre-Val de Loire)
+**Durée** : 50 minutes
+**Réservations** : 02 38 44 95 95 ou contact@lesfousdebassan.org
+
+*Source : [OpenAgenda](https://openagenda.com/test-loiret-tourinsoft/events/theatre-petit-tom-5396174)*","L'événement « Théâtre « Petit Tom » » se déroule à Beaugency (Loiret, Centre-Val de Loire), au lieu suivant : Théâtre Le Puits-Manu, du 2027-05-21 au 2027-05-21. Présentation : À mi-chemin entre témoignage, récit initiatique et fantaisie, Petit Tom suit les pas d’un jeune garçon passionné de chevalerie. Porté par un conteur aussi décalé qu’électrique, ce spectacle de « faux-conteur », plein d’inventions vraies et de vérités troubles, interroge avec humo...",0.9444444444444444,0.7766,1.0,0.9474929290785032
+Q11,out_of_scope_city,Marseille,1.82,Peux-tu me recommander un festival ou un concert à Marseille ce mois-ci ?,"Aucun événement musical ou festival n'est prévu à **Marseille** dans le contexte fourni pour le mois de **novembre 2026**.
+
+Voici les événements musicaux les plus proches dans la région **Centre-Val de Loire** pour ce mois-ci :
+
+---
+
+### **1. Heure Musicale**
+- **Ville** : Montargis (Loiret)
+- **Lieu** : 2 Rue Franklin Roosevelt
+- **Date** : Mardi 17 novembre 2026, 18h30
+- **Résumé** : Les élèves du Conservatoire de Montargis (tous niveaux et styles confondus) se produisent en public. Au programme : de la Musique Ancienne aux Musiques Actuelles. **Entrée libre**.
+
+---
+
+### **2. Concert de la Sainte Cécile**
+- **Ville** : Chateauneuf-sur-Loire (Loiret)
+- **Lieu** : Espace Florian, avenue Albert Viger
+- **Date** : Samedi 21 novembre 2026, 18h30
+- **Résumé** : Concert proposé par l'école de musique et harmonie de Chateauneuf-sur-Loire. **Gratuit**.
+
+---
+Si vous souhaitez des événements pour **décembre 2026**, je peux également vous proposer des options dans la région.","Je ne dispose pas d'événement à Marseille dans la base actuelle de Puls-Events, qui couvre uniquement la région Centre-Val de Loire.",0.7857142857142857,0.8151,1.0,0.8313485858512577
+Q12,out_of_scope_city,Lyon,1.71,Quelles expositions sont organisées à Lyon cette semaine ?,"Aucune exposition correspondant à la ville de **Lyon** n'est organisée dans la région Centre-Val de Loire cette semaine (du **28/11/2026 au 04/12/2026**).
+
+Voici les expositions les plus proches dans la région Centre-Val de Loire :
+
+1. **Exposition photos**
+   - **Ville** : Vienne-en-Val (Loiret)
+   - **Lieu** : Salle des fêtes, rue de l'Ancienne Gare
+   - **Dates** : 28 et 29 novembre 2026
+   - **Résumé** : Exposition photos avec deux invités : M. Le Mouée (photographe invité d'honneur) et M. Falguières (ancien adhérent), présentant des thèmes très différents.
+
+2. **40e Salon d'art de Noël**
+   - **Ville** : Beaulieu-sur-Loire (Loiret)
+   - **Lieu** : Rue du Stade (salle polyvalente)
+   - **Dates** : 21 novembre au 6 décembre 2026
+   - **Résumé** : Salon d'art mettant en avant le talent d'artistes locaux (peinture, sculpture, photo, artisanat) autour du thème du bois. Vernissage le 21 novembre à 11h.","Aucun événement à Lyon n'est référencé dans la base actuelle de Puls-Events, spécialisée sur les événements de la région Centre-Val de Loire.",0.8571428571428571,0.7976,1.0,0.8435741452600489
