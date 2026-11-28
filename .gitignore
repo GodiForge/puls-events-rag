@@ -1,0 +1,28 @@
+# Secrets locaux (ne jamais publier sur GitHub)
+.env
+!.env.example
+
+# Environnement virtuel Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Données collectées et index vectoriel local (reconstructibles via les scripts)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+vectorstore/*
+!vectorstore/.gitkeep
+*.tmp
+# Exclusions système et caches automatiques GodiForge
+AppData/
+*.pyc
+Desktop/
+Temp/
+Logs/
+node_modules/
+dist/
+build/
