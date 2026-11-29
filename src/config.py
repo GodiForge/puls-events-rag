@@ -33,8 +33,8 @@ CENTRE_VAL_DE_LOIRE_DEPARTMENTS = {
 }
 
 # Paramètres de découpage (Chunking)
-CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "800"))
-CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "650"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
 
 # Paramètres API Mistral AI
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "")

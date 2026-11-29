@@ -19,6 +19,7 @@ pandas>=2.2.0
 # Tests automatisés & Évaluation RAG
 pytest>=8.0.0
 ragas>=0.2.0
+openai>=1.0.0
 datasets>=2.18.0
 
 # Interface de démonstration
