@@ -4,6 +4,12 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
+import sys
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
 from src.config import DATA_EVAL_DIR, PROCESSED_CHUNKS_FILE, TARGET_REGION
 
 EVAL_DATASET_FILE = DATA_EVAL_DIR / "qa_dataset.json"

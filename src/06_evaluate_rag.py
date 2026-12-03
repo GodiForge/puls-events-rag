@@ -17,6 +17,12 @@ from ragas.metrics.collections import (
     SemanticSimilarity,
 )
 
+import sys
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
 from src.config import (
     DATA_EVAL_DIR,
     MISTRAL_API_KEY,

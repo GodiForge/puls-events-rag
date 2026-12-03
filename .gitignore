@@ -26,3 +26,4 @@ Logs/
 node_modules/
 dist/
 build/
+docs/

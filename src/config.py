@@ -1,4 +1,4 @@
-"""Configuration centralisée du projet RAG Puls-Events."""
+﻿"""Configuration centralisée du projet RAG Puls-Events."""
 
 import os
 from pathlib import Path

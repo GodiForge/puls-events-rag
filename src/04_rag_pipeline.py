@@ -9,6 +9,12 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_mistralai import ChatMistralAI
 
+import sys
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
 from src.config import MISTRAL_API_KEY, MISTRAL_CHAT_MODEL, TARGET_REGION
 
 faiss_module = importlib.import_module("src.03_build_faiss_index")

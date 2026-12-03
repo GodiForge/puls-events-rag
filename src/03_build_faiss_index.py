@@ -12,6 +12,12 @@ from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 from langchain_mistralai import MistralAIEmbeddings
 
+import sys
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent.parent)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
 from src.config import (
     MISTRAL_API_KEY,
     MISTRAL_EMBED_MODEL,
