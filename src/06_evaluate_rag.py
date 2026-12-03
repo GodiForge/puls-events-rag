@@ -1,4 +1,7 @@
-"""Évaluation quantitative et qualitative du pipeline RAG Puls-Events avec Ragas et Mistral AI."""
+# Évaluation automatique du pipeline RAG Puls-Events avec Ragas et Mistral AI.
+# Fait passer les 12 questions de qa_dataset.json au chatbot, puis note les réponses (de 0 à 1)
+# sur 4 critères Ragas (fidélité, pertinence, rappel du contexte, similarité) + Hit Rate@5 et latence.
+# Exécution : python -m src.06_evaluate_rag
 
 import asyncio
 import importlib
@@ -7,6 +10,7 @@ import math
 import time
 import pandas as pd
 
+# L'API Mistral suit le même format qu'OpenAI : Ragas peut donc l'utiliser via AsyncOpenAI
 from openai import AsyncOpenAI
 from ragas.embeddings import OpenAIEmbeddings
 from ragas.llms import llm_factory
@@ -19,6 +23,7 @@ from ragas.metrics.collections import (
 
 import sys
 from pathlib import Path
+
 ROOT = str(Path(__file__).resolve().parent.parent)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
@@ -38,8 +43,8 @@ RESULTS_JSON_FILE = DATA_EVAL_DIR / "ragas_results.json"
 RESULTS_CSV_FILE = DATA_EVAL_DIR / "ragas_results.csv"
 
 
+# Initialise le client asynchrone, le LLM juge et les embeddings Mistral pour Ragas
 def get_mistral_ragas_judges():
-    """Initialise le client asynchrone, le LLM et les embeddings Mistral pour Ragas."""
     client = AsyncOpenAI(
         api_key=MISTRAL_API_KEY,
         base_url="https://api.mistral.ai/v1",
@@ -49,21 +54,22 @@ def get_mistral_ragas_judges():
     return client, judge_llm, judge_embeddings
 
 
+# Calcule une note Ragas de manière asynchrone et renvoie None si le résultat vaut NaN
 async def _safe_ascore(metric_call, **kwargs) -> float | None:
-    """Exécute un appel asynchrone de métrique Ragas et retourne un flottant arrondi."""
     res = await metric_call.ascore(**kwargs)
     val = float(res.value)
     return round(val, 4) if not math.isnan(val) else None
 
 
+# Calcule les 4 notes Ragas sur chaque réponse (en mode asynchrone pour gérer les appels API)
 async def _score_records_async(records: list[dict]) -> list[dict]:
-    """Calcule les 4 métriques Ragas de manière asynchrone sur l'ensemble des enregistrements."""
     client, judge_llm, judge_embeddings = get_mistral_ragas_judges()
+    # finally garantit la fermeture propre de la connexion réseau même en cas d'erreur
     try:
-        m_faith = Faithfulness(llm=judge_llm)
-        m_rel = AnswerRelevancy(llm=judge_llm, embeddings=judge_embeddings, strictness=2)
-        m_recall = ContextRecall(llm=judge_llm)
-        m_sim = SemanticSimilarity(embeddings=judge_embeddings)
+        m_faith = Faithfulness(llm=judge_llm)                                            # Fidélité aux sources (anti-invention)
+        m_rel = AnswerRelevancy(llm=judge_llm, embeddings=judge_embeddings, strictness=2) # Répond bien à la question
+        m_recall = ContextRecall(llm=judge_llm)                                          # Les chunks trouvés couvrent le corrigé
+        m_sim = SemanticSimilarity(embeddings=judge_embeddings)                          # Proximité de sens avec le corrigé
 
         for rec in records:
             rec["faithfulness"] = await _safe_ascore(
@@ -98,14 +104,15 @@ async def _score_records_async(records: list[dict]) -> list[dict]:
         await client.close()
 
 
+# Exécute le chatbot sur le jeu de test, lance la notation Ragas et exporte JSON + CSV
 def run_rag_evaluation() -> dict:
-    """Exécute le pipeline RAG sur le jeu annoté et calcule les 4 métriques Ragas."""
     if not EVAL_DATASET_FILE.exists():
         dataset_module.build_annotated_qa_dataset()
 
     with open(EVAL_DATASET_FILE, "r", encoding="utf-8") as f:
         qa_items = json.load(f)
 
+    # 1) Exécution du pipeline RAG sur toutes les questions (température basse pour des réponses stables)
     print(f"=== 1/2 Exécution du pipeline RAG sur {len(qa_items)} questions annotées ===")
     rag = rag_module.PulsEventsRAG(k=5, temperature=0.1)
 
@@ -124,6 +131,7 @@ def run_rag_evaluation() -> dict:
         latency_s = round(time.perf_counter() - t0, 2)
         latencies.append(latency_s)
 
+        # Vérifie si la ville attendue remonte bien parmi les 5 sources Faiss (Hit Rate@5)
         if item["category"] == "in_scope_city_event":
             in_scope_total += 1
             retrieved_cities = [(s.get("ville") or "").lower() for s in result["sources"]]
@@ -146,6 +154,7 @@ def run_rag_evaluation() -> dict:
     hit_rate = round((retrieval_hits / in_scope_total) * 100, 1) if in_scope_total else 0.0
     avg_latency = round(sum(latencies) / len(latencies), 2) if latencies else 0.0
 
+    # 2) Notation Ragas via asyncio.run() puis calcul des moyennes avec pandas
     print(f"\n=== 2/2 Évaluation des métriques Ragas via Mistral AI ({MISTRAL_CHAT_MODEL}) ===")
     records = asyncio.run(_score_records_async(records))
 
@@ -169,6 +178,7 @@ def run_rag_evaluation() -> dict:
     with open(RESULTS_JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(summary_payload, f, ensure_ascii=False, indent=2)
 
+    # Retire les longs extraits bruts du CSV et utilise utf-8-sig pour préserver les accents dans Excel
     df_full.drop(columns=["retrieved_contexts"], errors="ignore").to_csv(
         RESULTS_CSV_FILE, index=False, encoding="utf-8-sig"
     )

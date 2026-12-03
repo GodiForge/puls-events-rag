@@ -1,4 +1,7 @@
-"""Construction et persistance de la base vectorielle Faiss à partir des chunks Open Agenda."""
+# Construction et sauvegarde de la base vectorielle Faiss à partir des chunks Open Agenda.
+# Transforme chaque chunk en vecteur numérique via Mistral AI (embeddings) et indexe le tout
+# dans Faiss pour permettre la recherche par similarité de sens.
+# Exécution : python -m src.03_build_faiss_index (ou --no-rebuild pour recharger sans recalculer)
 
 import argparse
 from datetime import datetime, timezone
@@ -14,6 +17,7 @@ from langchain_mistralai import MistralAIEmbeddings
 
 import sys
 from pathlib import Path
+
 ROOT = str(Path(__file__).resolve().parent.parent)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
@@ -30,15 +34,8 @@ FAISS_INDEX_DIR = VECTORSTORE_DIR / "faiss_index"
 MANIFEST_FILE = VECTORSTORE_DIR / "index_manifest.json"
 
 
+# Initialise le client d'embeddings Mistral AI après vérification de la clé API
 def get_embeddings_model() -> MistralAIEmbeddings:
-    """Initialise le modèle d'embeddings Mistral AI avec validation de la clé API.
-
-    Returns:
-        Instance configurée de MistralAIEmbeddings.
-
-    Raises:
-        ValueError: Si MISTRAL_API_KEY est absente ou non configurée.
-    """
     if not MISTRAL_API_KEY or "VOTRE_CLE" in MISTRAL_API_KEY or "CHANGEZ_MOI" in MISTRAL_API_KEY:
         raise ValueError(
             "Clé MISTRAL_API_KEY manquante ou invalide dans le fichier .env."
@@ -47,19 +44,12 @@ def get_embeddings_model() -> MistralAIEmbeddings:
     return MistralAIEmbeddings(
         model=MISTRAL_EMBED_MODEL,
         api_key=MISTRAL_API_KEY,
-        max_retries=5,
+        max_retries=5,  # Réessaie jusqu'à 5 fois si l'API limite temporairement les requêtes
     )
 
 
+# Charge events_chunks.json et convertit chaque morceau en Document LangChain (texte + métadonnées)
 def load_chunks_as_documents(chunks_path: Path = PROCESSED_CHUNKS_FILE) -> list[Document]:
-    """Charge les chunks JSON pré-traités et les convertit en objets Document LangChain.
-
-    Args:
-        chunks_path: Chemin vers le fichier events_chunks.json.
-
-    Returns:
-        Liste d'objets Document prêts pour l'indexation vectorielle.
-    """
     if not chunks_path.exists():
         raise FileNotFoundError(
             f"Fichier de chunks introuvable : {chunks_path}. Exécutez d'abord python -m src.02_prepare_chunks."
@@ -82,8 +72,8 @@ def load_chunks_as_documents(chunks_path: Path = PROCESSED_CHUNKS_FILE) -> list[
     return documents
 
 
+# Sauvegarde Faiss via un dossier temporaire sans accents (contourne le bug C++ de Faiss sous Windows)
 def _save_faiss_unicode_safe(vectorstore: FAISS, target_dir: Path) -> None:
-    """Sauvegarde un index Faiss via un dossier temporaire ASCII pour éviter le bug Windows C++."""
     target_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="faiss_save_") as tmp_dir:
         vectorstore.save_local(tmp_dir)
@@ -91,12 +81,13 @@ def _save_faiss_unicode_safe(vectorstore: FAISS, target_dir: Path) -> None:
             shutil.copy2(file_path, target_dir / file_path.name)
 
 
+# Charge Faiss via un dossier temporaire sans accents (contourne le bug C++ sous Windows)
 def _load_faiss_unicode_safe(target_dir: Path, embeddings: MistralAIEmbeddings) -> FAISS:
-    """Charge un index Faiss via un dossier temporaire ASCII pour éviter le bug Windows C++."""
     with tempfile.TemporaryDirectory(prefix="faiss_load_") as tmp_dir:
         for file_path in target_dir.iterdir():
             if file_path.is_file():
                 shutil.copy2(file_path, Path(tmp_dir) / file_path.name)
+        # allow_dangerous_deserialization=True autorise la lecture du fichier .pkl généré localement
         return FAISS.load_local(
             tmp_dir,
             embeddings,
@@ -104,21 +95,12 @@ def _load_faiss_unicode_safe(target_dir: Path, embeddings: MistralAIEmbeddings) 
         )
 
 
+# Construit (ou recharge si force_rebuild=False) l'index vectoriel Faiss par lots de batch_size et écrit le manifeste
 def build_faiss_index(
     force_rebuild: bool = True,
     batch_size: int = 64,
     index_dir: Path = FAISS_INDEX_DIR,
 ) -> FAISS:
-    """Construit (ou reconstruit à la demande) l'index vectoriel Faiss et le sauvegarde sur disque.
-
-    Args:
-        force_rebuild: Si True, supprime et reconstruit intégralement l'index existant.
-        batch_size: Nombre de chunks envoyés par lot à l'API Mistral Embeddings.
-        index_dir: Répertoire de sauvegarde de l'index Faiss.
-
-    Returns:
-        Instance FAISS prête à être interrogée.
-    """
     embeddings = get_embeddings_model()
 
     if index_dir.exists() and (index_dir / "index.faiss").exists() and not force_rebuild:
@@ -138,6 +120,7 @@ def build_faiss_index(
     start_time = time.perf_counter()
 
     vectorstore: FAISS | None = None
+    # Envoie les documents par paquets de 64 pour respecter les limites de taille et de débit de l'API
     for start_idx in range(0, total_docs, batch_size):
         batch = documents[start_idx : start_idx + batch_size]
         if vectorstore is None:
@@ -155,6 +138,7 @@ def build_faiss_index(
     assert vectorstore is not None
     _save_faiss_unicode_safe(vectorstore, index_dir)
 
+    # Enregistre un récapitulatif technique (date, dimension 1024, nombre de vecteurs, durée)
     elapsed = round(time.perf_counter() - start_time, 2)
     manifest = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -176,15 +160,8 @@ def build_faiss_index(
     return vectorstore
 
 
+# Charge l'index Faiss depuis le disque, ou le construit automatiquement s'il manque
 def load_faiss_index(index_dir: Path = FAISS_INDEX_DIR) -> FAISS:
-    """Charge l'index Faiss persistant depuis le disque (ou le construit s'il n'existe pas).
-
-    Args:
-        index_dir: Répertoire de stockage de l'index Faiss.
-
-    Returns:
-        Instance FAISS prête pour la recherche sémantique.
-    """
     if not (index_dir / "index.faiss").exists():
         return build_faiss_index(force_rebuild=True, index_dir=index_dir)
 
@@ -192,8 +169,8 @@ def load_faiss_index(index_dir: Path = FAISS_INDEX_DIR) -> FAISS:
     return _load_faiss_unicode_safe(index_dir, embeddings)
 
 
+# Analyse les options du terminal (--no-rebuild, --batch-size) et lance la construction
 def main() -> None:
-    """Point d'entrée CLI permettant de reconstruire l'index Faiss à la demande."""
     parser = argparse.ArgumentParser(
         description="Construit ou reconstruit l'index vectoriel Faiss pour Puls-Events."
     )

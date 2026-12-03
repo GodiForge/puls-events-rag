@@ -36,20 +36,33 @@ with st.sidebar:
 
 rag_engine = load_rag_engine(k_docs)
 
+# Mémoire de session pour éviter que le champ texte ne s'efface au premier appui sur Entrée
+if "user_query" not in st.session_state:
+    st.session_state.user_query = ""
+
+
+def set_example_query(question_text: str) -> None:
+    st.session_state.user_query = question_text
+
+
 exemples = [
     "Quels événements culturels ou concerts ont lieu à Tours ?",
     "Idées de sorties en famille ou expositions à Orléans ?",
     "Que faire du côté de Blois, Chartres ou Bourges ?",
 ]
 cols = st.columns(len(exemples))
-selected_example = None
 for idx, ex in enumerate(exemples):
-    if cols[idx].button(ex, use_container_width=True):
-        selected_example = ex
+    cols[idx].button(
+        ex,
+        key=f"btn_exemple_{idx}",
+        on_click=set_example_query,
+        args=(ex,),
+        use_container_width=True,
+    )
 
 user_query = st.text_input(
     "Posez votre question sur les événements culturels en Centre-Val de Loire :",
-    value=selected_example or "",
+    key="user_query",
     placeholder="Ex : Y a-t-il un concert ou une exposition à Tours ce mois-ci ?",
 )
 
@@ -66,6 +79,6 @@ if user_query.strip():
                 f"**{i}. {src['titre']}** — {src['ville']} ({src['departement']}) | "
                 f"Du `{src['date_debut']}` au `{src['date_fin']}`"
             )
-            if src["url"]:
+            if src.get("url"):
                 st.markdown(f"[Fiche Open Agenda]({src['url']})")
             st.caption(src["excerpt"])

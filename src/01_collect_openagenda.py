@@ -1,4 +1,7 @@
-"""Collecte des événements culturels récents (< 1 an) en Centre-Val de Loire via Open Agenda."""
+# Collecte des événements culturels récents (< 1 an) en Centre-Val de Loire via Open Agenda.
+# Interroge l'API publique OpenDataSoft page par page, filtre la région et la période,
+# puis sauvegarde le JSON brut dans data/raw/.
+# Exécution : python -m src.01_collect_openagenda
 
 from datetime import datetime, timedelta, timezone
 import json
@@ -8,6 +11,8 @@ import requests
 
 import sys
 from pathlib import Path
+
+# Ajoute la racine du projet pour importer src.config même si le script est lancé directement
 ROOT = str(Path(__file__).resolve().parent.parent)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
@@ -20,24 +25,19 @@ from src.config import (
     TARGET_REGION,
 )
 
+# Endpoint de l'API publique OpenDataSoft renvoyant les événements Open Agenda au format JSON
 OPENAGENDA_PUBLIC_API_URL = (
     "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
     "evenements-publics-openagenda/records"
 )
 
 
+# Convertit une date texte (ISO-8601) en objet datetime comparable sur le fuseau UTC (ou None si invalide)
 def parse_iso_date(date_str: str | None) -> datetime | None:
-    """Convertit une chaîne de date ISO-8601 en objet datetime UTC.
-
-    Args:
-        date_str: Chaîne de caractères représentant une date ISO-8601.
-
-    Returns:
-        Un objet datetime timezone-aware en UTC, ou None si la date est invalide.
-    """
     if not date_str:
         return None
     try:
+        # Remplace 'Z' (marqueur UTC) par '+00:00' pour compatibilité avec fromisoformat()
         cleaned = date_str.strip().replace("Z", "+00:00")
         dt = datetime.fromisoformat(cleaned)
         if dt.tzinfo is None:
@@ -47,27 +47,20 @@ def parse_iso_date(date_str: str | None) -> datetime | None:
         return None
 
 
+# Vérifie en local qu'un événement appartient à la région cible et respecte la fenêtre (< 1 an)
+# max_future_date permet aussi d'écarter les fiches fictives datées très loin (ex : 2032)
 def is_within_region_and_timeframe(
     record: dict[str, Any],
     target_region: str,
     cutoff_date: datetime,
     max_future_date: datetime | None = None,
 ) -> bool:
-    """Vérifie qu'un événement appartient à la région cible et respecte la fenêtre temporelle (< 1 an).
-
-    Args:
-        record: Dictionnaire représentant un enregistrement brut Open Agenda.
-        target_region: Nom officiel de la région française ciblée.
-        cutoff_date: Date minimale autorisée (J - 365 jours).
-        max_future_date: Date maximale autorisée pour écarter les catalogues fictifs (ex. 2032).
-
-    Returns:
-        True si l'événement respecte les critères géographiques et temporels, False sinon.
-    """
+    # Compare les régions sans tenir compte des espaces ou majuscules ; 'or ""' évite un plantage si None
     region = (record.get("location_region") or "").strip().lower()
     if region != target_region.strip().lower():
         return False
 
+    # Prend la date de fin (ou de début si absente) et inversement pour avoir les deux bornes
     event_end = parse_iso_date(record.get("lastdate_end")) or parse_iso_date(
         record.get("firstdate_begin")
     )
@@ -85,27 +78,19 @@ def is_within_region_and_timeframe(
     return True
 
 
+# Interroge l'API Open Agenda par pages de 100 résultats avec filtre géographique et temporel
 def fetch_openagenda_events(
     target_region: str = TARGET_REGION,
     max_age_days: int = MAX_AGE_DAYS,
     max_events: int = MAX_EVENTS,
 ) -> list[dict[str, Any]]:
-    """Interroge l'API publique Open Agenda avec filtrage ODSQL spatio-temporel et pagination.
-
-    Args:
-        target_region: Nom officiel de la région française ciblée.
-        max_age_days: Ancienneté maximale en jours (365 par défaut).
-        max_events: Nombre maximal d'événements à collecter.
-
-    Returns:
-        Liste de dictionnaires d'événements validés sur le périmètre cible.
-    """
     now_utc = datetime.now(timezone.utc)
     cutoff_date = now_utc - timedelta(days=max_age_days)
     max_future_date = now_utc + timedelta(days=max_age_days)
 
     min_iso = cutoff_date.strftime("%Y-%m-%d")
     max_iso = max_future_date.strftime("%Y-%m-%d")
+    # Échappe les apostrophes éventuelles pour ne pas casser la requête filtre ODSQL
     safe_region = target_region.replace("'", "\\'")
 
     where_clause = (
@@ -115,9 +100,9 @@ def fetch_openagenda_events(
     )
 
     collected: list[dict[str, Any]] = []
-    seen_uids: set[str] = set()
-    limit = 100
-    offset = 0
+    seen_uids: set[str] = set()  # Mémorise les identifiants déjà vus pour éviter les doublons
+    limit = 100                   # Nombre max d'événements renvoyés par appel API
+    offset = 0                    # Curseur de pagination (avance de 100 en 100)
 
     print(f"Interrogation Open Agenda | Région : {target_region} | Fenêtre : {min_iso} -> {max_iso}")
 
@@ -129,7 +114,7 @@ def fetch_openagenda_events(
             "offset": offset,
         }
         response = requests.get(OPENAGENDA_PUBLIC_API_URL, params=params, timeout=30)
-        response.raise_for_status()
+        response.raise_for_status()  # Arrête le script immédiatement si le serveur renvoie une erreur HTTP
         payload = response.json()
 
         records = payload.get("results", [])
@@ -140,6 +125,7 @@ def fetch_openagenda_events(
             uid = str(rec.get("uid") or "")
             if uid and uid in seen_uids:
                 continue
+            # Double vérification locale des critères avant d'ajouter l'événement
             if is_within_region_and_timeframe(rec, target_region, cutoff_date, max_future_date):
                 if uid:
                     seen_uids.add(uid)
@@ -150,21 +136,24 @@ def fetch_openagenda_events(
         if offset >= total_count:
             break
 
+        # Courte pause pour ne pas surcharger le serveur OpenDataSoft
         time.sleep(0.15)
 
     return collected
 
 
+# Collecte les événements et les enregistre dans le fichier JSON brut
 def main() -> None:
-    """Point d'entrée principal : collecte les événements et sauvegarde le JSON brut."""
     DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
     events = fetch_openagenda_events()
 
+    # ensure_ascii=False conserve les accents lisibles ; indent=2 formate le fichier proprement
     with open(RAW_EVENTS_FILE, "w", encoding="utf-8") as f:
         json.dump(events, f, ensure_ascii=False, indent=2)
 
     print(f"[SUCCÈS] {len(events)} événements réels collectés et sauvegardés dans : {RAW_EVENTS_FILE}")
 
 
+# N'exécute main() que si le script est lancé directement (pas lors d'un import par les tests)
 if __name__ == "__main__":
     main()
