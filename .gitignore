@@ -1,6 +1,7 @@
 # Secrets locaux (ne jamais publier sur GitHub)
 .env
 !.env.example
+.vscode
 
 # Environnement virtuel Python
 .venv/
